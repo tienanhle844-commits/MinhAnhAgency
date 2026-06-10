@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  tienanh:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - tienanh-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  tienanh-data:
